@@ -106,8 +106,9 @@ pub async fn matches(
          WHERE (m.user_a = $1 OR m.user_b = $1)
            AND NOT EXISTS (SELECT 1 FROM blocks b
                            WHERE (b.blocker_id = $1 AND b.blocked_id = p.user_id)
-                              OR (b.blocker_id = p.user_id AND b.blocked_id = $1))
-         ORDER BY COALESCE(lm.created_at, m.created_at) DESC"
+                              OR (b.blocker_id = p.user_id AND b.blocked_id = $1))",
+        not_banned!(),
+        " ORDER BY COALESCE(lm.created_at, m.created_at) DESC"
     ))
     .bind(uid)
     .fetch_all(&state.db)
@@ -358,12 +359,14 @@ async fn handle_client_msg(
                 return Err("You are sending messages too quickly. Slow down.".into());
             }
 
-            // One statement checks membership AND blocks AND inserts, so a block takes effect
+            // One statement checks membership AND blocks AND bans AND inserts, so a block takes effect
             // immediately (no gap between check and insert) and a send costs one round trip.
             let inserted = sqlx::query_as::<_, (i64, chrono::DateTime<chrono::Utc>, Uuid)>(
                 "INSERT INTO messages (match_id, sender_id, body)
                  SELECT m.id, $2, $3 FROM matches m
                   WHERE m.id = $1 AND (m.user_a = $2 OR m.user_b = $2)
+                    AND NOT EXISTS (SELECT 1 FROM users u
+                                    WHERE u.id IN (m.user_a, m.user_b) AND u.banned_at IS NOT NULL)
                     AND NOT EXISTS (SELECT 1 FROM blocks b
                                     WHERE (b.blocker_id = m.user_a AND b.blocked_id = m.user_b)
                                        OR (b.blocker_id = m.user_b AND b.blocked_id = m.user_a))

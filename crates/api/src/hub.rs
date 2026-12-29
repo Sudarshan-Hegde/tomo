@@ -55,6 +55,16 @@ impl Hub {
         }
     }
 
+    /// Tell every open connection of `user` that its login is no longer valid, and stop pushing
+    /// events to them. The browser reacts by signing out.
+    pub fn sign_out(&self, user: Uuid) {
+        if let Some(list) = self.conns.lock().unwrap().remove(&user) {
+            for (_, tx) in list {
+                let _ = tx.send(ServerMsg::Unauthorized);
+            }
+        }
+    }
+
     pub fn is_online(&self, user: Uuid) -> bool {
         self.conns.lock().unwrap().contains_key(&user)
     }
@@ -75,6 +85,20 @@ mod tests {
         hub.send_to(a, &ServerMsg::Unauthorized);
         assert!(matches!(a1.recv().await, Some(ServerMsg::Unauthorized)));
         assert!(matches!(a2.recv().await, Some(ServerMsg::Unauthorized)));
+        assert!(b1.try_recv().is_err());
+    }
+
+    #[tokio::test]
+    async fn sign_out_notifies_and_forgets_the_user() {
+        let hub = Hub::default();
+        let (a, b) = (Uuid::new_v4(), Uuid::new_v4());
+        let (_, _, mut a1) = hub.register(a);
+        let (_, _, mut b1) = hub.register(b);
+
+        hub.sign_out(a);
+        assert!(matches!(a1.recv().await, Some(ServerMsg::Unauthorized)));
+        assert!(!hub.is_online(a));
+        assert!(hub.is_online(b));
         assert!(b1.try_recv().is_err());
     }
 

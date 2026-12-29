@@ -16,8 +16,8 @@ a ranked discovery deck, mutual matches, and real-time chat, with a dark Japanes
 - **Friends by invite link.** Everyone has a link. Whoever joins through it becomes your friend and is boosted in your Discover deck.
 - **Players from your Discord servers (opt-in).** Tick one box when signing in and Tomo finds other players in the same small Discord communities. Servers over 2,000 members are ignored, only shared server names are ever shown, and you can disconnect and delete it any time.- **Real-time chat.** WebSocket messages stored in Postgres, with typing indicators, "Sent" / "Seen"
   marks, unread badges, history paging and automatic reconnect.
-- **Safety built in.** Block (both directions, effective immediately), report with reasons, and a
-  recorded 18+ confirmation.
+- **Safety built in.** Block (both directions, effective immediately), report with reasons, a
+  recorded 18+ confirmation, and a moderation dashboard where reports are reviewed and players banned.
 - **Discord sign-in** (OAuth2) with state checking and one-time login codes, so session tokens never appear in URLs.
 - **Three dark themes** (Oni, Yūrei, Ronin), responsive from small phones to 4K.
 
@@ -95,7 +95,7 @@ Free hosting guide in [DEPLOY.md](DEPLOY.md).
 - [ ] Installable PWA, then an Android app
 - [x] Steam game picker, friend invite links, opt-in Discord server matching
 - [ ] Availability / timezone matching and "looking for" tags
-- [ ] Moderation dashboard for reports
+- [x] Moderation dashboard for reports (see [DEPLOY.md](DEPLOY.md#moderators))
 - [ ] Clans and squad building
 
 ## Credits

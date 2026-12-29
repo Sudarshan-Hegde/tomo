@@ -19,6 +19,15 @@ use crate::{
     AppState,
 };
 
+const SUSPENDED: &str = "This account has been suspended for breaking the community rules.";
+
+async fn is_banned(db: &sqlx::PgPool, user_id: Uuid) -> Result<bool, sqlx::Error> {
+    sqlx::query_scalar::<_, bool>("SELECT banned_at IS NOT NULL FROM users WHERE id = $1")
+        .bind(user_id)
+        .fetch_one(db)
+        .await
+}
+
 pub async fn auth_config(State(state): State<AppState>) -> Json<AuthConfig> {
     Json(AuthConfig {
         discord: state.config.discord.is_some(),
@@ -139,6 +148,14 @@ pub async fn discord_callback(
             return fail("Something went wrong. Please try again.");
         }
     };
+    match is_banned(&state.db, user_id).await {
+        Ok(false) => {}
+        Ok(true) => return fail(SUSPENDED),
+        Err(e) => {
+            tracing::error!("ban check: {e}");
+            return fail("Something went wrong. Please try again.");
+        }
+    }
 
     // Keep their Discord picture and name current: people change them, and every sign-in refreshes.
     if let Err(e) = refresh_discord_details(&state.db, user_id, &discord_user).await {
@@ -196,6 +213,10 @@ pub async fn exchange(
     .await?
     .ok_or_else(|| ApiError::BadRequest("This sign-in link expired. Please try again.".into()))?;
 
+    // Covers a ban that landed in the two minutes between the callback and this exchange.
+    if is_banned(&state.db, user_id).await? {
+        return Err(ApiError::Forbidden(SUSPENDED));
+    }
     let username = sqlx::query_scalar::<_, String>("SELECT username FROM users WHERE id = $1")
         .bind(user_id)
         .fetch_one(&state.db)

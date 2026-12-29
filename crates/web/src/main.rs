@@ -1,6 +1,7 @@
 mod api;
 mod chat;
 mod components;
+mod moderation;
 mod pages;
 
 use api::{load_session, Session};
@@ -44,6 +45,7 @@ fn App() -> impl IntoView {
                     <Route path=path!("/welcome") view=Welcome />
                     <Route path=path!("/friends") view=Friends />
                     <Route path=path!("/invite/:code") view=Invite />
+                    <Route path=path!("/mod") view=moderation::ModDashboard />
                 </Routes>
             </main>
         </Router>

@@ -110,8 +110,9 @@ pub async fn people(
             WHERE p.user_id <> $1
               AND NOT EXISTS (SELECT 1 FROM blocks b
                               WHERE (b.blocker_id = $1 AND b.blocked_id = p.user_id)
-                                 OR (b.blocker_id = p.user_id AND b.blocked_id = $1))
-         ) t
+                                 OR (b.blocker_id = p.user_id AND b.blocked_id = $1))",
+        not_banned!(),
+        " ) t
          WHERE cardinality(t.shared_servers) > 0
          ORDER BY cardinality(t.shared_servers) DESC, t.display_name
          LIMIT 50"

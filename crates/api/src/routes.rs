@@ -150,9 +150,9 @@ pub async fn me(
     State(state): State<AppState>,
     AuthUser(uid): AuthUser,
 ) -> Result<Json<Me>, ApiError> {
-    let (id, username, adult_confirmed, discord_name, discord_avatar): (Uuid, String, bool, Option<String>, Option<String>) =
+    let (id, username, adult_confirmed, discord_name, discord_avatar, is_moderator): (Uuid, String, bool, Option<String>, Option<String>, bool) =
         sqlx::query_as(
-            "SELECT id, username, adult_confirmed_at IS NOT NULL, discord_global_name, discord_avatar_url
+            "SELECT id, username, adult_confirmed_at IS NOT NULL, discord_global_name, discord_avatar_url, is_moderator
              FROM users WHERE id = $1",
         )
         .bind(uid)
@@ -169,6 +169,7 @@ pub async fn me(
         profile,
         adult_confirmed,
         discord,
+        is_moderator,
     }))
 }
 
@@ -284,8 +285,9 @@ pub async fn discover(
            AND NOT EXISTS (SELECT 1 FROM swipes s WHERE s.swiper_id = $1 AND s.target_id = p.user_id)
            AND NOT EXISTS (SELECT 1 FROM blocks b
                            WHERE (b.blocker_id = $1 AND b.blocked_id = p.user_id)
-                              OR (b.blocker_id = p.user_id AND b.blocked_id = $1))
-         ORDER BY random()
+                              OR (b.blocker_id = p.user_id AND b.blocked_id = $1))",
+        not_banned!(),
+        " ORDER BY random()
          LIMIT $2"
     ))
     .bind(uid)

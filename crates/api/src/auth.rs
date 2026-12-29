@@ -44,9 +44,11 @@ pub async fn create_session(db: &sqlx::PgPool, user_id: Uuid) -> Result<String, 
 }
 
 /// Resolve a raw bearer token to its user, if the session is valid and unexpired.
+/// A banned account never resolves, so a ban takes effect on every request at once.
 pub async fn user_for_token(db: &sqlx::PgPool, token: &str) -> Result<Option<Uuid>, sqlx::Error> {
     sqlx::query_scalar::<_, Uuid>(
-        "SELECT user_id FROM sessions WHERE token_hash = $1 AND expires_at > now()",
+        "SELECT s.user_id FROM sessions s JOIN users u ON u.id = s.user_id
+         WHERE s.token_hash = $1 AND s.expires_at > now() AND u.banned_at IS NULL",
     )
     .bind(hash_token(token))
     .fetch_optional(db)
@@ -65,6 +67,28 @@ impl FromRequestParts<AppState> for AuthUser {
             .await?
             .ok_or(ApiError::Unauthorized)?;
         Ok(AuthUser(user_id))
+    }
+}
+
+/// A signed-in moderator. Anyone else gets 403.
+pub struct Moderator(pub Uuid);
+
+impl FromRequestParts<AppState> for Moderator {
+    type Rejection = ApiError;
+
+    async fn from_request_parts(
+        parts: &mut Parts,
+        state: &AppState,
+    ) -> Result<Self, Self::Rejection> {
+        let AuthUser(uid) = AuthUser::from_request_parts(parts, state).await?;
+        let is_mod = sqlx::query_scalar::<_, bool>("SELECT is_moderator FROM users WHERE id = $1")
+            .bind(uid)
+            .fetch_one(&state.db)
+            .await?;
+        if !is_mod {
+            return Err(ApiError::Forbidden("Only moderators can do that."));
+        }
+        Ok(Moderator(uid))
     }
 }
 
