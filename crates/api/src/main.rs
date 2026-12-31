@@ -7,6 +7,7 @@
 macro_rules! profile_cols {
     () => {
         "user_id, display_name, bio, avatar, avatar_url, hue, rank, region, playstyle, mic,
+         looking_for, play_times, utc_offset_minutes,
          ARRAY(SELECT g.app_id FROM unnest(game_ids) WITH ORDINALITY AS u(id, ord)
                JOIN games g ON g.app_id = u.id ORDER BY u.ord) AS game_ids,
          ARRAY(SELECT g.name FROM unnest(game_ids) WITH ORDINALITY AS u(id, ord)
@@ -18,6 +19,7 @@ macro_rules! profile_cols {
 macro_rules! profile_cols_p {
     () => {
         "p.user_id, p.display_name, p.bio, p.avatar, p.avatar_url, p.hue, p.rank, p.region, p.playstyle, p.mic,
+         p.looking_for, p.play_times, p.utc_offset_minutes,
          ARRAY(SELECT g.app_id FROM unnest(p.game_ids) WITH ORDINALITY AS u(id, ord)
                JOIN games g ON g.app_id = u.id ORDER BY u.ord) AS game_ids,
          ARRAY(SELECT g.name FROM unnest(p.game_ids) WITH ORDINALITY AS u(id, ord)

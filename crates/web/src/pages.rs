@@ -8,7 +8,8 @@ use leptos_router::NavigateOptions;
 use tomo_shared::{
     AuthConfig, AuthResponse, ChatHistory, ChatMessage, ClientMsg, DevLoginRequest, DiscordInfo,
     DiscoverCard, ExchangeRequest, MatchedWith, Me, Profile, ProfileInput, ServerMsg, SwipeRequest,
-    SwipeResponse, Uuid, AVATARS, PLAYSTYLES, RANKS, REGIONS,
+    SwipeResponse, Uuid, AVATARS, LOOKING_FOR, MAX_LOOKING_FOR, PLAYSTYLES, PLAY_TIMES, RANKS,
+    REGIONS,
 };
 
 use crate::api::{self, ApiErr, NoticeSignal, SessionSignal};
@@ -391,7 +392,48 @@ fn reasons(card: &DiscoverCard) -> Vec<String> {
         Some(1) => r.push("Close rank".into()),
         _ => {}
     }
+    match card.shared_looking_for.len() {
+        0 => {}
+        1 => r.push(format!("Both want: {}", card.shared_looking_for[0])),
+        n => r.push(format!("{n} goals in common")),
+    }
+    // Six hours a week is the first point of the ranking score, so it is worth mentioning.
+    if card.shared_play_hours >= 6 {
+        r.push("Online at the same times".into());
+    }
     r
+}
+
+/// This browser's timezone as minutes ahead of UTC (India is 330).
+fn browser_utc_offset() -> i16 {
+    // getTimezoneOffset is minutes *behind* UTC, so flip the sign.
+    let behind = js_sys::Date::new_0().get_timezone_offset();
+    (-behind as i16).clamp(tomo_shared::MIN_UTC_OFFSET, tomo_shared::MAX_UTC_OFFSET)
+}
+
+/// "UTC+5:30", "UTC-8", "UTC".
+fn fmt_utc_offset(minutes: i16) -> String {
+    if minutes == 0 {
+        return "UTC".into();
+    }
+    let sign = if minutes > 0 { '+' } else { '-' };
+    let (h, m) = (minutes.unsigned_abs() / 60, minutes.unsigned_abs() % 60);
+    if m == 0 {
+        format!("UTC{sign}{h}")
+    } else {
+        format!("UTC{sign}{h}:{m:02}")
+    }
+}
+
+/// Add or remove `item`, keeping at most `max` picks.
+fn toggle(list: RwSignal<Vec<String>>, item: &str, max: usize) {
+    list.update(|v| {
+        if let Some(i) = v.iter().position(|x| x == item) {
+            v.remove(i);
+        } else if v.len() < max {
+            v.push(item.to_string());
+        }
+    });
 }
 
 #[component]
@@ -1087,6 +1129,10 @@ fn ProfileEditor(#[prop(optional)] welcome: bool) -> impl IntoView {
     let style = RwSignal::new(PLAYSTYLES[0].to_string());
     let mic = RwSignal::new(true);
     let games = RwSignal::new(Vec::<Game>::new());
+    let looking_for = RwSignal::new(Vec::<String>::new());
+    let play_times = RwSignal::new(Vec::<String>::new());
+    // Play times are in local time, so the timezone always comes from this browser.
+    let utc_offset = browser_utc_offset();
     let adult = RwSignal::new(false); // the 18+ checkbox
     let already_adult = RwSignal::new(false); // confirmed earlier on this account
 
@@ -1116,6 +1162,8 @@ fn ProfileEditor(#[prop(optional)] welcome: bool) -> impl IntoView {
                             style.set(p.playstyle);
                             mic.set(p.mic);
                             games.set(p.games);
+                            looking_for.set(p.looking_for);
+                            play_times.set(p.play_times);
                         }
                         None => {
                             // First time here: start from what Discord gave us.
@@ -1147,6 +1195,9 @@ fn ProfileEditor(#[prop(optional)] welcome: bool) -> impl IntoView {
         mic: mic.get(),
         adult_confirmed: adult.get() || already_adult.get(),
         use_discord_avatar: use_discord.get() && discord.with(|d| d.is_some()),
+        looking_for: looking_for.get(),
+        play_times: play_times.get(),
+        utc_offset_minutes: utc_offset,
     };
 
     let save = Callback::new(move |_: ()| {
@@ -1222,6 +1273,9 @@ fn ProfileEditor(#[prop(optional)] welcome: bool) -> impl IntoView {
         region: region.get(),
         playstyle: style.get(),
         mic: mic.get(),
+        looking_for: looking_for.get(),
+        play_times: play_times.get(),
+        utc_offset_minutes: utc_offset,
     };
 
     view! {
@@ -1323,6 +1377,49 @@ fn ProfileEditor(#[prop(optional)] welcome: bool) -> impl IntoView {
                                 {select("Playstyle", style, &PLAYSTYLES)}
                             </div>
                             {select("Region", region, &REGIONS)}
+                            <div class="field">
+                                <span>{move || format!("Looking for ({}/{MAX_LOOKING_FOR})", looking_for.get().len())}</span>
+                                <div class="chips">
+                                    {LOOKING_FOR
+                                        .iter()
+                                        .map(|t| {
+                                            let t = *t;
+                                            view! {
+                                                <button
+                                                    type="button"
+                                                    class="chip pick"
+                                                    class:on=move || looking_for.with(|v| v.iter().any(|x| x == t))
+                                                    on:click=move |_| toggle(looking_for, t, MAX_LOOKING_FOR)
+                                                >
+                                                    {t}
+                                                </button>
+                                            }
+                                        })
+                                        .collect_view()}
+                                </div>
+                            </div>
+                            <div class="field">
+                                <span>{format!("When you usually play (your time, {})", fmt_utc_offset(utc_offset))}</span>
+                                <div class="chips play-times">
+                                    {PLAY_TIMES
+                                        .iter()
+                                        .map(|(key, label)| {
+                                            let (key, label) = (*key, *label);
+                                            view! {
+                                                <button
+                                                    type="button"
+                                                    class="chip pick"
+                                                    class:on=move || play_times.with(|v| v.iter().any(|x| x == key))
+                                                    on:click=move |_| toggle(play_times, key, PLAY_TIMES.len())
+                                                >
+                                                    {label}
+                                                </button>
+                                            }
+                                        })
+                                        .collect_view()}
+                                </div>
+                                <p class="muted small">"Used to suggest people who are online when you are, even in other timezones."</p>
+                            </div>
                             <div class="field">
                                 <span>"Games you play (from Steam)"</span>
                                 <GamePicker selected=games />

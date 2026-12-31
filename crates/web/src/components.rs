@@ -250,6 +250,12 @@ pub fn ProfileCard(profile: Profile, #[prop(optional)] reasons: Vec<String>) -> 
             {why}
             <p class="bio">{profile.bio.clone()}</p>
             <div class="chips">{games}</div>
+            {(!profile.looking_for.is_empty()).then(|| view! {
+                <div class="looking">
+                    <span class="why-label">"Looking for"</span>
+                    {profile.looking_for.iter().map(|t| view! { <span class="chip">{t.clone()}</span> }).collect_view()}
+                </div>
+            })}
             <div class="facts">
                 <span>"🏆 " {profile.rank.clone()}</span>
                 <span>"🌏 " {profile.region.clone()}</span>

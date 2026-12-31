@@ -1,6 +1,6 @@
 //! Orders the swipe deck. Pure functions, so the scoring is easy to test.
 
-use tomo_shared::{DiscoverCard, Profile, RANKS};
+use tomo_shared::{shared_play_hours, DiscoverCard, Profile, RANKS};
 
 /// A candidate straight from the database.
 pub struct Candidate {
@@ -23,6 +23,16 @@ const POINTS_LIKES_ME: u32 = 6;
 const POINTS_FRIEND: u32 = 12;
 const POINTS_PER_SHARED_SERVER: u32 = 3;
 const MAX_SHARED_SERVERS_COUNTED: usize = 2;
+const POINTS_PER_SHARED_LOOKING_FOR: u32 = 2;
+const MAX_SHARED_LOOKING_FOR_COUNTED: usize = 2;
+/// One point per this many hours a week you are both online, up to MAX_PLAY_TIME_POINTS.
+const HOURS_PER_PLAY_TIME_POINT: u32 = 6;
+const MAX_PLAY_TIME_POINTS: u32 = 4;
+
+/// Points for being online at the same times. Nobody loses points for leaving play times empty.
+fn play_time_points(hours: u32) -> u32 {
+    (hours / HOURS_PER_PLAY_TIME_POINT).min(MAX_PLAY_TIME_POINTS)
+}
 
 fn rank_index(rank: &str) -> Option<usize> {
     RANKS.iter().position(|r| *r == rank)
@@ -48,6 +58,20 @@ pub fn score(me: &Profile, c: Candidate) -> DiscoverCard {
     let same_region = me.region == c.profile.region;
     let gap = rank_gap(&me.rank, &c.profile.rank);
 
+    let shared_looking_for: Vec<String> = c
+        .profile
+        .looking_for
+        .iter()
+        .filter(|t| me.looking_for.contains(t))
+        .cloned()
+        .collect();
+    let shared_hours = shared_play_hours(
+        &me.play_times,
+        me.utc_offset_minutes,
+        &c.profile.play_times,
+        c.profile.utc_offset_minutes,
+    );
+
     let rank_points = match gap {
         Some(g) => MAX_RANK_POINTS.saturating_sub(g as u32),
         None => POINTS_NEUTRAL_RANK,
@@ -57,7 +81,10 @@ pub fn score(me: &Profile, c: Candidate) -> DiscoverCard {
         + rank_points
         + if c.likes_me { POINTS_LIKES_ME } else { 0 }
         + if c.is_friend { POINTS_FRIEND } else { 0 }
-        + c.shared_servers.len().min(MAX_SHARED_SERVERS_COUNTED) as u32 * POINTS_PER_SHARED_SERVER;
+        + c.shared_servers.len().min(MAX_SHARED_SERVERS_COUNTED) as u32 * POINTS_PER_SHARED_SERVER
+        + shared_looking_for.len().min(MAX_SHARED_LOOKING_FOR_COUNTED) as u32
+            * POINTS_PER_SHARED_LOOKING_FOR
+        + play_time_points(shared_hours);
 
     DiscoverCard {
         profile: c.profile,
@@ -66,6 +93,8 @@ pub fn score(me: &Profile, c: Candidate) -> DiscoverCard {
         shared_servers: c.shared_servers,
         same_region,
         rank_gap: gap,
+        shared_looking_for,
+        shared_play_hours: shared_hours,
         score,
     }
 }
@@ -114,7 +143,57 @@ mod tests {
             region: region.into(),
             playstyle: "Chill".into(),
             mic: true,
+            looking_for: vec![],
+            play_times: vec![],
+            utc_offset_minutes: 0,
         }
+    }
+
+    fn strings(v: &[&str]) -> Vec<String> {
+        v.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn shared_looking_for_tags_raise_the_score() {
+        let mut me = profile(&[CS2], "Gold", "SEA");
+        me.looking_for = strings(&["Ranked grind", "Duo partner"]);
+        let mut same = profile(&[CS2], "Gold", "SEA");
+        same.looking_for = strings(&["Duo partner", "Coaching"]);
+        let mut other = profile(&[CS2], "Gold", "SEA");
+        other.looking_for = strings(&["Casual games"]);
+        let a = score(&me, cand(same));
+        let b = score(&me, cand(other));
+        assert_eq!(a.shared_looking_for, vec!["Duo partner"]);
+        assert!(b.shared_looking_for.is_empty());
+        assert_eq!(a.score, b.score + POINTS_PER_SHARED_LOOKING_FOR);
+    }
+
+    #[test]
+    fn playing_at_the_same_times_raises_the_score_across_timezones() {
+        let mut me = profile(&[CS2], "Gold", "India (IST)");
+        me.play_times = strings(&["weekday_evening"]);
+        me.utc_offset_minutes = 330;
+        // A London player who plays weekday afternoons is online at the same time as Indian evenings.
+        let mut london = profile(&[CS2], "Gold", "Europe (CET)");
+        london.play_times = strings(&["weekday_afternoon"]);
+        london.utc_offset_minutes = 0;
+        // The same label in the other timezone barely overlaps.
+        let mut london_evenings = profile(&[CS2], "Gold", "Europe (CET)");
+        london_evenings.play_times = strings(&["weekday_evening"]);
+        london_evenings.utc_offset_minutes = 0;
+        let a = score(&me, cand(london));
+        let b = score(&me, cand(london_evenings));
+        assert_eq!(a.shared_play_hours, 27);
+        assert_eq!(b.shared_play_hours, 2);
+        assert_eq!(a.score, b.score + MAX_PLAY_TIME_POINTS);
+    }
+
+    #[test]
+    fn play_time_points_are_capped_and_never_negative() {
+        assert_eq!(play_time_points(0), 0);
+        assert_eq!(play_time_points(5), 0);
+        assert_eq!(play_time_points(6), 1);
+        assert_eq!(play_time_points(500), MAX_PLAY_TIME_POINTS);
     }
     fn cand(p: Profile) -> Candidate {
         Candidate {

@@ -31,6 +31,9 @@ pub struct ProfileRow {
     pub region: String,
     pub playstyle: String,
     pub mic: bool,
+    pub looking_for: Vec<String>,
+    pub play_times: Vec<String>,
+    pub utc_offset_minutes: i16,
     /// Steam app ids and names, aligned and in the order the person listed them.
     pub game_ids: Vec<i32>,
     pub game_names: Vec<String>,
@@ -61,6 +64,9 @@ impl From<ProfileRow> for Profile {
             region: r.region,
             playstyle: r.playstyle,
             mic: r.mic,
+            looking_for: r.looking_for,
+            play_times: r.play_times,
+            utc_offset_minutes: r.utc_offset_minutes,
         }
     }
 }
@@ -223,13 +229,15 @@ pub async fn put_profile(
 
     let row = sqlx::query_as::<_, ProfileRow>(concat!(
         "INSERT INTO profiles (user_id, display_name, bio, avatar, hue, rank, region, playstyle, mic, game_ids,
-                               use_discord_avatar, avatar_url)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+                               use_discord_avatar, avatar_url, looking_for, play_times, utc_offset_minutes)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
          ON CONFLICT (user_id) DO UPDATE SET
             display_name = EXCLUDED.display_name, bio = EXCLUDED.bio, avatar = EXCLUDED.avatar,
             hue = EXCLUDED.hue, rank = EXCLUDED.rank, region = EXCLUDED.region,
             playstyle = EXCLUDED.playstyle, mic = EXCLUDED.mic, game_ids = EXCLUDED.game_ids,
             use_discord_avatar = EXCLUDED.use_discord_avatar, avatar_url = EXCLUDED.avatar_url,
+            looking_for = EXCLUDED.looking_for, play_times = EXCLUDED.play_times,
+            utc_offset_minutes = EXCLUDED.utc_offset_minutes,
             updated_at = now()
          RETURNING ",
         profile_cols!()
@@ -246,6 +254,9 @@ pub async fn put_profile(
     .bind(&game_ids)
     .bind(input.use_discord_avatar)
     .bind(&avatar_url)
+    .bind(&input.looking_for)
+    .bind(&input.play_times)
+    .bind(input.utc_offset_minutes)
     .fetch_one(&state.db)
     .await?;
     Ok(Json(row.into()))

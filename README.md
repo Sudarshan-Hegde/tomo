@@ -14,8 +14,11 @@ a ranked discovery deck, mutual matches, and real-time chat, with a dark Japanes
 
 ## What it does
 
-- **Ranked discovery.** Your deck is ordered by shared games, region and rank closeness. Each card shows
-  why it was suggested ("2 shared games · Same region · Same rank").
+- **Ranked discovery.** Your deck is ordered by shared games, region, rank closeness, what you are both
+  looking for, and how many hours a week you are online at the same time. Each card shows why it was
+  suggested ("2 shared games · Same rank · Online at the same times").
+- **Play times across timezones.** Pick when you usually play in your own local time. Tomo converts
+  everyone's times to one UTC week, so an evening in India lines up with an afternoon in London.
 - **Mutual matches.** Swipe right on someone who swiped right on you and a match is created.
 - **Steam game picker.** Search the whole Steam catalogue (or browse what is most played right now), with banners, and pick up to 12 games. Games are matched by Steam app id, and names always come from Steam.
 - **Friends by invite link.** Everyone has a link. Whoever joins through it becomes your friend and is boosted in your Discover deck.
@@ -100,7 +103,7 @@ Free hosting guide in [DEPLOY.md](DEPLOY.md).
 - [x] Deploy and add a live demo link
 - [ ] Installable PWA, then an Android app
 - [x] Steam game picker, friend invite links, opt-in Discord server matching
-- [ ] Availability / timezone matching and "looking for" tags
+- [x] Availability / timezone matching and "looking for" tags
 - [x] Moderation dashboard for reports (see [DEPLOY.md](DEPLOY.md#moderators))
 - [ ] Clans and squad building
 
