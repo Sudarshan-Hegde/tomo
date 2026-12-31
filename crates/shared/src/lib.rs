@@ -20,6 +20,79 @@ pub const AVATARS: [&str; 12] = [
     "🦊", "👹", "🥷", "👻", "👺", "🌑", "⚡", "🌙", "🐺", "🦇", "🗡️", "🏯",
 ];
 
+/// What someone wants from Tomo. Shown on their card and used for matching.
+pub const LOOKING_FOR: [&str; 8] = [
+    "Duo partner",
+    "Full squad",
+    "Ranked grind",
+    "Casual games",
+    "Co-op campaigns",
+    "Chill voice chat",
+    "Coaching",
+    "Tournament team",
+];
+/// How many "looking for" tags one profile can pick.
+pub const MAX_LOOKING_FOR: usize = 4;
+
+/// When someone usually plays, in their own local time: (key stored in the database, label).
+/// Mornings are 06-12, afternoons 12-18, evenings 18-24 and late nights 00-06.
+pub const PLAY_TIMES: [(&str, &str); 8] = [
+    ("weekday_morning", "Weekday mornings"),
+    ("weekday_afternoon", "Weekday afternoons"),
+    ("weekday_evening", "Weekday evenings"),
+    ("weekday_late", "Weekday late nights"),
+    ("weekend_morning", "Weekend mornings"),
+    ("weekend_afternoon", "Weekend afternoons"),
+    ("weekend_evening", "Weekend evenings"),
+    ("weekend_late", "Weekend late nights"),
+];
+/// Furthest real timezones from UTC, in minutes (UTC-12:00 to UTC+14:00).
+pub const MIN_UTC_OFFSET: i16 = -720;
+pub const MAX_UTC_OFFSET: i16 = 840;
+
+/// Half-hours in a week. Half-hour steps keep offsets like India's +05:30 exact.
+const WEEK_SLOTS: usize = 7 * 48;
+
+/// The half-hours of a UTC week (Monday 00:00 first) that someone plays in, as a bitset.
+/// Unknown keys are ignored. Offsets are rounded to the nearest half hour.
+pub fn play_slots_utc(play_times: &[String], utc_offset_minutes: i16) -> [u64; 6] {
+    let mut bits = [0u64; 6];
+    let offset_slots = ((utc_offset_minutes as f32) / 30.0).round() as i64;
+    for key in play_times {
+        let Some((days, rest)) = key.split_once('_') else {
+            continue;
+        };
+        let day_range = match days {
+            "weekday" => 0..5,
+            "weekend" => 5..7,
+            _ => continue,
+        };
+        let start_hour = match rest {
+            "late" => 0,
+            "morning" => 6,
+            "afternoon" => 12,
+            "evening" => 18,
+            _ => continue,
+        };
+        for day in day_range {
+            for half in 0..12 {
+                let local = day * 48 + start_hour * 2 + half;
+                // Local time = UTC + offset, so UTC = local - offset, wrapping around the week.
+                let utc = (local as i64 - offset_slots).rem_euclid(WEEK_SLOTS as i64) as usize;
+                bits[utc / 64] |= 1 << (utc % 64);
+            }
+        }
+    }
+    bits
+}
+
+/// Whole hours per week that two players are both usually online, across timezones.
+pub fn shared_play_hours(a: &[String], a_offset: i16, b: &[String], b_offset: i16) -> u32 {
+    let (x, y) = (play_slots_utc(a, a_offset), play_slots_utc(b, b_offset));
+    let half_hours: u32 = x.iter().zip(y).map(|(p, q)| (p & q).count_ones()).sum();
+    half_hours / 2
+}
+
 /// (key stored in the database, label shown to the user)
 pub const REPORT_REASONS: [(&str, &str); 6] = [
     ("harassment", "Harassment or hate"),
@@ -122,6 +195,15 @@ pub struct Profile {
     pub region: String,
     pub playstyle: String,
     pub mic: bool,
+    /// Picked from LOOKING_FOR.
+    #[serde(default)]
+    pub looking_for: Vec<String>,
+    /// Keys from PLAY_TIMES, in the player's own local time.
+    #[serde(default)]
+    pub play_times: Vec<String>,
+    /// The player's timezone as minutes ahead of UTC (India is 330).
+    #[serde(default)]
+    pub utc_offset_minutes: i16,
 }
 
 /// What a user submits when creating or editing their own profile.
@@ -142,6 +224,13 @@ pub struct ProfileInput {
     /// Show my Discord avatar instead of the emoji (only possible when signed in with Discord).
     #[serde(default)]
     pub use_discord_avatar: bool,
+    #[serde(default)]
+    pub looking_for: Vec<String>,
+    #[serde(default)]
+    pub play_times: Vec<String>,
+    /// Detected from the browser. Minutes ahead of UTC.
+    #[serde(default)]
+    pub utc_offset_minutes: i16,
 }
 
 impl ProfileInput {
@@ -182,6 +271,36 @@ impl ProfileInput {
         // Steam app ids are small positive numbers; this also keeps them within the database's integer range.
         if self.games.iter().any(|g| *g == 0 || *g > i32::MAX as u32) {
             return Err("Unknown game.".into());
+        }
+        if self.looking_for.len() > MAX_LOOKING_FOR {
+            return Err(format!(
+                "Pick at most {MAX_LOOKING_FOR} things you're looking for."
+            ));
+        }
+        if !self
+            .looking_for
+            .iter()
+            .all(|t| LOOKING_FOR.contains(&t.as_str()))
+        {
+            return Err("Unknown \"looking for\" option.".into());
+        }
+        let mut seen = std::collections::HashSet::new();
+        if !self.looking_for.iter().all(|t| seen.insert(t)) {
+            return Err("A \"looking for\" option is listed twice.".into());
+        }
+        if !self
+            .play_times
+            .iter()
+            .all(|t| PLAY_TIMES.iter().any(|(k, _)| k == t))
+        {
+            return Err("Unknown play time.".into());
+        }
+        let mut seen = std::collections::HashSet::new();
+        if !self.play_times.iter().all(|t| seen.insert(t)) {
+            return Err("A play time is listed twice.".into());
+        }
+        if !(MIN_UTC_OFFSET..=MAX_UTC_OFFSET).contains(&self.utc_offset_minutes) {
+            return Err("That timezone is not valid.".into());
         }
         Ok(())
     }
@@ -246,6 +365,12 @@ pub struct DiscoverCard {
     pub same_region: bool,
     /// Steps between the two ranks; None if either player is Unranked.
     pub rank_gap: Option<u8>,
+    /// "Looking for" tags you both picked.
+    #[serde(default)]
+    pub shared_looking_for: Vec<String>,
+    /// Hours per week you are both usually online (0 if either has not set play times).
+    #[serde(default)]
+    pub shared_play_hours: u32,
     pub score: u32,
 }
 
@@ -531,7 +656,85 @@ mod tests {
             mic: true,
             adult_confirmed: true,
             use_discord_avatar: false,
+            looking_for: vec!["Duo partner".into()],
+            play_times: vec!["weekday_evening".into()],
+            utc_offset_minutes: 330,
         }
+    }
+
+    fn times(keys: &[&str]) -> Vec<String> {
+        keys.iter().map(|k| k.to_string()).collect()
+    }
+
+    #[test]
+    fn looking_for_and_play_times_are_checked() {
+        assert!(valid().validate().is_ok());
+        let mut p = valid();
+        p.looking_for = vec!["World domination".into()];
+        assert!(p.validate().is_err());
+        let mut p = valid();
+        p.looking_for = LOOKING_FOR[..5].iter().map(|s| s.to_string()).collect();
+        assert!(p.validate().is_err(), "more than MAX_LOOKING_FOR");
+        let mut p = valid();
+        p.looking_for = vec!["Coaching".into(), "Coaching".into()];
+        assert!(p.validate().is_err());
+        let mut p = valid();
+        p.play_times = times(&["weekday_brunch"]);
+        assert!(p.validate().is_err());
+        let mut p = valid();
+        p.utc_offset_minutes = 900;
+        assert!(p.validate().is_err());
+    }
+
+    #[test]
+    fn a_play_time_is_six_hours_on_each_of_its_days() {
+        let weekday = play_slots_utc(&times(&["weekday_evening"]), 0);
+        assert_eq!(weekday.iter().map(|b| b.count_ones()).sum::<u32>(), 5 * 12);
+        let weekend = play_slots_utc(&times(&["weekend_morning"]), 0);
+        assert_eq!(weekend.iter().map(|b| b.count_ones()).sum::<u32>(), 2 * 12);
+    }
+
+    #[test]
+    fn same_times_in_the_same_timezone_fully_overlap() {
+        let t = times(&["weekday_evening", "weekend_afternoon"]);
+        assert_eq!(shared_play_hours(&t, 330, &t, 330), 5 * 6 + 2 * 6);
+    }
+
+    #[test]
+    fn overlap_is_worked_out_across_timezones() {
+        // India 18:00-24:00 is 12:30-18:30 UTC. London (UTC+0) afternoons are 12:00-18:00 UTC,
+        // so they share 5.5 hours a day, 27.5 a week, rounded down to 27.
+        let india = times(&["weekday_evening"]);
+        let london = times(&["weekday_afternoon"]);
+        assert_eq!(shared_play_hours(&india, 330, &london, 0), 27);
+        // The same local labels five and a half hours apart only share half an hour a day.
+        assert_eq!(shared_play_hours(&india, 330, &india, 0), 2);
+    }
+
+    #[test]
+    fn late_nights_wrap_across_the_week() {
+        // Monday 00:00-06:00 in UTC+5:30 starts on Sunday evening UTC. It must not fall off the week.
+        let t = times(&["weekday_late"]);
+        let slots = play_slots_utc(&t, 330);
+        assert_eq!(slots.iter().map(|b| b.count_ones()).sum::<u32>(), 5 * 12);
+        assert_eq!(shared_play_hours(&t, 330, &t, 330), 30);
+    }
+
+    #[test]
+    fn nothing_set_means_no_overlap() {
+        assert_eq!(
+            shared_play_hours(&[], 0, &times(&["weekday_evening"]), 0),
+            0
+        );
+    }
+
+    #[test]
+    fn old_profiles_without_the_new_fields_still_parse() {
+        let json = r#"{"user_id":"00000000-0000-0000-0000-000000000000","display_name":"a","bio":"",
+            "avatar":"🦊","hue":0,"games":[],"rank":"Gold","region":"SEA","playstyle":"Chill","mic":true}"#;
+        let p: Profile = serde_json::from_str(json).unwrap();
+        assert!(p.looking_for.is_empty() && p.play_times.is_empty());
+        assert_eq!(p.utc_offset_minutes, 0);
     }
 
     #[test]
