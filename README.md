@@ -10,7 +10,13 @@ a ranked discovery deck, mutual matches, and real-time chat, with a dark Japanes
 > The demo runs on free hosting. If nobody has visited for a while the API is asleep, and the first
 > request takes 30-60 seconds to wake it up. Open chats reconnect on their own after that.
 
-<!-- Add screenshots here: docs/screenshots/discover.png, chat.png -->
+| Discover | Chat |
+|---|---|
+| ![Discover deck with a suggested teammate and the reasons they were picked](docs/screenshots/discover.png) | ![Real-time chat with a match](docs/screenshots/chat.png) |
+| **Moderation** | **On a phone** |
+| ![Moderation dashboard showing a report, both players and their chat](docs/screenshots/mod-report.png) | <img src="docs/screenshots/discover-mobile.png" alt="Discover on a phone" width="260"> |
+
+<sub>Screenshots use demo players on a local database.</sub>
 
 ## What it does
 
@@ -106,5 +112,5 @@ Free hosting guide in [DEPLOY.md](DEPLOY.md).
 
 ## Credits
 
-The background artwork is placeholder material for local development. Replace it with art you
-own or have licensed before publishing a public demo (see `crates/web/assets/art/`).
+The background drawings in `crates/web/assets/art/` (oni, tengu, samurai, hannya) are original SVG
+line art made for Tomo and are part of this repository.

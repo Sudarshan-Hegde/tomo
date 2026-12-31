@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 2190" width="1104" height="2190">
+  <!-- Original line art for Tomo: an oni mask over a studded kanabo, with scroll clouds. -->
+  <g fill="none" stroke="#DAB63C" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <!-- Hides the club wherever the mask and its hair sit, so it reads as behind them. -->
+      <mask id="behind-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1104" height="2190">
+        <rect width="1104" height="2190" fill="#fff"/>
+        <g transform="translate(-231 -120) scale(1.5)" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round">
+          <polygon points="372,650 300,650 340,586 270,560 330,500 262,460 340,420 280,360 360,350 320,280 392,300 380,230 420,270 624,270 664,230 652,300 724,280 684,350 764,360 704,420 782,460 714,500 774,560 704,586 744,650 672,650 680,700 522,740 364,700"/>
+          <path d="M438 268 C410 190 380 120 330 52 C400 92 454 160 488 250 Z"/>
+          <path d="M606 268 C634 190 664 120 714 52 C644 92 590 160 556 250 Z"/>
+        </g>
+      </mask>
+    </defs>
+    <!-- kanabo held at an angle behind the mask, full height -->
+    <g mask="url(#behind-mask)">
+      <g stroke-width="9">
+        <path d="M360 2160 L430 1560 M440 2170 L508 1570"/>
+        <path d="M430 1560 C520 1100 640 560 760 110 C786 84 846 96 856 128 C740 580 610 1110 508 1570"/>
+        <path d="M360 2160 C366 2182 434 2192 440 2170"/>
+      </g>
+      <g stroke-width="6"><path d="M370 1880 L452 1892 M362 1946 L444 1958"/></g>
+      <g fill="#DAB63C" stroke="none">
+        <circle cx="782" cy="170" r="11"/><circle cx="832" cy="182" r="11"/>
+        <circle cx="756" cy="270" r="11"/><circle cx="806" cy="282" r="11"/>
+        <circle cx="730" cy="370" r="11"/><circle cx="780" cy="382" r="11"/>
+        <circle cx="548" cy="1140" r="11"/><circle cx="598" cy="1152" r="11"/>
+        <circle cx="522" cy="1250" r="11"/><circle cx="572" cy="1262" r="11"/>
+        <circle cx="498" cy="1360" r="11"/><circle cx="546" cy="1372" r="11"/>
+        <circle cx="474" cy="1470" r="11"/><circle cx="522" cy="1482" r="11"/>
+      </g>
+    </g>
+
+    <!-- long hair streaming down both sides -->
+    <g stroke-width="5" opacity="0.85">
+      <path d="M250 640 C170 860 190 1100 150 1340 C120 1520 160 1700 110 1900"/>
+      <path d="M290 720 C230 920 260 1140 230 1360 C210 1520 240 1660 210 1820"/>
+      <path d="M330 820 C300 980 320 1140 300 1300"/>
+      <path d="M854 640 C934 860 914 1100 954 1340 C984 1520 944 1700 994 1900"/>
+      <path d="M814 720 C874 920 844 1140 874 1360 C894 1520 864 1660 894 1820"/>
+      <path d="M774 820 C804 980 784 1140 804 1300"/>
+    </g>
+
+    <!-- the mask, drawn at 1.5x around its own centre -->
+    <g transform="translate(-231 -120) scale(1.5)">
+      <g stroke-width="7">
+        <path d="M438 268 C410 190 380 120 330 52 C400 92 454 160 488 250"/>
+        <path d="M606 268 C634 190 664 120 714 52 C644 92 590 160 556 250"/>
+      </g>
+      <g stroke-width="3">
+        <path d="M430 228 L466 214"/><path d="M410 180 L440 168"/><path d="M386 132 L410 122"/>
+        <path d="M614 228 L578 214"/><path d="M634 180 L604 168"/><path d="M658 132 L634 122"/>
+      </g>
+      <path stroke-width="5" d="M420 270 L380 230 L392 300 L320 280 L360 350 L280 360 L340 420 L262 460 L330 500 L270 560 L340 586 L300 650 L372 650 M624 270 L664 230 L652 300 L724 280 L684 350 L764 360 L704 420 L782 460 L714 500 L774 560 L704 586 L744 650 L672 650"/>
+      <path stroke-width="5" d="M420 270 C470 246 574 246 624 270"/>
+      <g stroke-width="3" opacity="0.85">
+        <path d="M470 262 L456 300"/><path d="M522 254 L522 296"/><path d="M574 262 L588 300"/>
+      </g>
+      <path stroke-width="7" d="M402 320 C430 300 614 300 642 320 C676 380 690 470 680 560 C670 650 610 720 522 730 C434 720 374 650 364 560 C354 470 368 380 402 320 Z"/>
+      <g stroke-width="9">
+        <path d="M392 410 C420 370 470 368 506 402"/>
+        <path d="M652 410 C624 370 574 368 538 402"/>
+      </g>
+      <path stroke-width="4" d="M506 402 C512 376 532 376 538 402"/>
+      <g stroke-width="5"><circle cx="452" cy="452" r="34"/><circle cx="592" cy="452" r="34"/></g>
+      <circle cx="458" cy="456" r="13" fill="#DAB63C" stroke="none"/>
+      <circle cx="586" cy="456" r="13" fill="#DAB63C" stroke="none"/>
+      <path stroke-width="4" d="M418 412 C430 404 446 402 456 404 M626 412 C614 404 598 402 588 404"/>
+      <path stroke-width="5" d="M522 470 C516 506 494 530 482 548 C500 566 544 566 562 548 C550 530 528 506 522 470"/>
+      <path stroke-width="4" d="M492 546 C500 536 512 536 516 546 M528 546 C532 536 544 536 552 546"/>
+      <path stroke-width="6" d="M420 600 C470 630 574 630 624 600 C610 660 572 690 522 694 C472 690 434 660 420 600 Z"/>
+      <g stroke-width="5"><path d="M446 616 L432 548 L466 622"/><path d="M598 616 L612 548 L578 622"/></g>
+      <path stroke-width="3" d="M470 626 L476 646 L490 628 L498 650 L512 630 L522 652 L532 630 L546 650 L554 628 L568 646 L574 626"/>
+      <path stroke-width="4" d="M380 600 C394 640 412 668 440 690 M664 600 C650 640 632 668 604 690"/>
+      <path stroke-width="3" d="M400 500 C410 530 414 556 410 580 M644 500 C634 530 630 556 634 580"/>
+      <path stroke-width="3" d="M496 712 C510 718 534 718 548 712"/>
+    </g>
+
+    <!-- cord tying the mask, with tassels -->
+    <g stroke-width="5">
+      <path d="M380 1020 C420 1080 470 1110 520 1120 C570 1110 620 1080 660 1020"/>
+      <path d="M520 1120 L500 1220 M520 1120 L540 1220"/>
+    </g>
+    <g stroke-width="3">
+      <path d="M494 1220 L486 1300 M502 1220 L498 1306 M510 1220 L510 1300"/>
+      <path d="M534 1220 L534 1300 M542 1220 L546 1306 M550 1220 L558 1300"/>
+    </g>
+
+    <!-- scroll clouds at the base -->
+    <g stroke-width="7">
+      <path d="M60 1980 C60 1900 160 1880 200 1940 C220 1880 320 1880 330 1950 C380 1920 440 1960 420 2010 C400 2060 320 2060 300 2020 C280 2070 180 2070 160 2020 C120 2060 60 2040 60 1980 Z"/>
+      <path d="M690 1900 C700 1830 800 1820 830 1880 C860 1820 960 1830 960 1900 C1010 1890 1050 1940 1030 1980 C1010 2030 930 2030 910 1990 C880 2040 780 2040 760 1990 C720 2020 680 1970 690 1900 Z"/>
+    </g>
+    <g stroke-width="4">
+      <path d="M140 1980 C140 1950 180 1950 180 1980 C180 2000 160 2004 156 1990"/>
+      <path d="M260 1970 C262 1940 304 1942 302 1972 C300 1990 280 1992 278 1980"/>
+      <path d="M800 1920 C802 1890 844 1892 842 1922 C840 1940 820 1942 818 1930"/>
+      <path d="M920 1930 C922 1900 964 1902 962 1932 C960 1950 940 1952 938 1940"/>
+      <path d="M40 2100 C240 2080 420 2110 560 2096 C720 2080 900 2110 1070 2094"/>
+      <path d="M120 2150 C300 2136 500 2160 700 2146 C840 2136 960 2150 1040 2144"/>
+    </g>
+
+    <!-- ink flecks -->
+    <g fill="#DAB63C" stroke="none" opacity="0.7">
+      <circle cx="130" cy="260" r="5"/><circle cx="980" cy="420" r="4"/><circle cx="70" cy="1200" r="4"/>
+      <circle cx="1040" cy="1240" r="5"/><circle cx="1000" cy="1700" r="4"/><circle cx="160" cy="1720" r="3"/>
+    </g>
+  </g>
+</svg>

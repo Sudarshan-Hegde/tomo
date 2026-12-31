@@ -125,7 +125,7 @@ h1, h2, h3, .brand-name { font-family: "Shippori Mincho B1", "Noto Sans JP", ser
 /* ───────── Gold vector warriors (oni, tengu, ronin, samurai) ───────── */
 :root { --gold: #d4af37; }
 .bg-art { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-/* ───────── Gold ink warriors (PNG, gold on transparent) ───────── */
+/* ───────── Gold line drawings (SVG, gold on transparent) ───────── */
 .bg-art .art {
   position: absolute; display: block; width: auto; max-width: none; user-select: none;
   filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.28));
@@ -133,17 +133,17 @@ h1, h2, h3, .brand-name { font-family: "Shippori Mincho B1", "Noto Sans JP", ser
 }
 @keyframes breathe { 0%, 100% { opacity: calc(var(--o) * 0.7); } 50% { opacity: var(--o); } }
 
-/* Oni swordsman: full-height on the left edge. */
+/* Oni mask and kanabo: full height on the left edge. */
 .art.oni { --o: 0.32; left: 0; top: var(--nav-h); height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h)); }
-/* Wild-haired swordsman: top right. */
+/* Tengu mask with a feather fan: top right. */
 .art.tengu { --o: 0.27; right: 0; top: calc(var(--nav-h) + 1rem); height: 56vh; animation-delay: -2s; }
-/* Armoured samurai: bottom right. The poster is cropped on its left edge, so fade it in. */
+/* Samurai helmet and armour: bottom right, faded in from its left edge. */
 .art.samurai {
   --o: 0.2; right: 0; bottom: 0; height: 54vh; animation-delay: -4s;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
   mask-image: linear-gradient(to right, transparent 0%, #000 38%);
 }
-/* Hannya-masked geisha: bottom, between the oni and the content. Cropped on three sides, so vignette it. */
+/* Hannya mask over a kimono: bottom, between the oni and the content, vignetted. */
 .art.hannya {
   --o: 0.27; left: 21vw; bottom: 0; height: 40vh; animation-delay: -1s;
   -webkit-mask-image: radial-gradient(ellipse 78% 80% at 50% 48%, #000 52%, transparent 100%);

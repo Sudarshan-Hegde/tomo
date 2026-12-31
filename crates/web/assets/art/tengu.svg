@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 1706" width="1104" height="1706">
+  <!-- Original line art for Tomo: a long-nosed tengu mask with a feather fan. -->
+  <defs>
+    <!-- Hides the fan wherever the face and beard sit. -->
+    <mask id="behind-tengu" maskUnits="userSpaceOnUse" x="0" y="0" width="1104" height="1706">
+      <rect width="1104" height="1706" fill="#fff"/>
+      <path fill="#000" d="M380 330 C430 290 674 290 724 330 C790 400 804 520 790 640 C780 740 740 820 690 860 C700 1000 660 1200 552 1400 C444 1200 404 1000 414 860 C364 820 324 740 314 640 C300 520 314 400 380 330 Z"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke="#DAB63C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- feather fan behind the mask -->
+    <g mask="url(#behind-tengu)">
+      <g stroke-width="7">
+        <path d="M330 1060 L120 1500"/>
+        <path d="M350 1070 L140 1510"/>
+        <path d="M110 1490 C100 1530 130 1560 160 1540"/>
+      </g>
+      <g stroke-width="6">
+        <path d="M340 1060 C230 980 130 860 80 700 C60 600 90 560 120 600"/>
+        <path d="M340 1060 C260 940 210 790 200 620 C196 520 240 500 262 548"/>
+        <path d="M340 1060 C300 920 300 760 340 600 C364 510 410 512 414 570"/>
+        <path d="M340 1060 C170 1020 60 940 20 820 C0 740 40 720 64 760"/>
+      </g>
+      <g stroke-width="3" opacity="0.85">
+        <path d="M120 600 C150 760 240 920 340 1060"/>
+        <path d="M262 548 C250 720 280 900 340 1060"/>
+        <path d="M414 570 C360 740 330 900 340 1060"/>
+        <path d="M64 760 C140 900 240 1000 340 1060"/>
+        <path d="M110 700 L150 690 M100 800 L150 790 M150 880 L200 860"/>
+        <path d="M220 640 L262 640 M220 740 L268 730 M240 840 L286 820"/>
+        <path d="M350 660 L392 670 M330 760 L372 770 M320 860 L360 866"/>
+      </g>
+      <path stroke-width="6" d="M300 1040 C320 1080 370 1090 390 1060"/>
+    </g>
+
+    <!-- tokin cap -->
+    <g stroke-width="7">
+      <path d="M492 300 L500 216 L552 180 L604 216 L612 300 C590 316 514 316 492 300 Z"/>
+    </g>
+    <g stroke-width="4">
+      <path d="M500 216 L552 250 L604 216 M552 180 L552 250 M552 250 L552 310"/>
+      <path d="M470 316 C400 330 360 360 330 400 M634 316 C704 330 744 360 774 400"/>
+    </g>
+
+    <!-- face -->
+    <path stroke-width="8" d="M380 330 C430 290 674 290 724 330 C790 400 804 520 790 640 C780 740 740 820 690 860 M380 330 C314 400 300 520 314 640 C324 740 364 820 414 860"/>
+    <!-- bushy brows -->
+    <g stroke-width="9">
+      <path d="M370 470 C410 410 470 400 528 440"/>
+      <path d="M734 470 C694 410 634 400 576 440"/>
+    </g>
+    <g stroke-width="4">
+      <path d="M380 452 L360 420 M404 430 L392 392 M432 418 L428 380 M462 414 L466 376 M492 420 L502 386"/>
+      <path d="M724 452 L744 420 M700 430 L712 392 M672 418 L676 380 M642 414 L638 376 M612 420 L602 386"/>
+    </g>
+    <path stroke-width="4" d="M528 440 C536 410 568 410 576 440"/>
+    <!-- glaring eyes -->
+    <g stroke-width="6">
+      <path d="M390 500 C420 474 470 476 500 506 C466 528 420 528 390 500 Z"/>
+      <path d="M714 500 C684 474 634 476 604 506 C638 528 684 528 714 500 Z"/>
+    </g>
+    <circle cx="448" cy="502" r="13" fill="#DAB63C" stroke="none"/>
+    <circle cx="656" cy="502" r="13" fill="#DAB63C" stroke="none"/>
+    <!-- the long nose, reaching out and down to the right -->
+    <path stroke-width="9" d="M530 520 C560 600 640 700 800 790 C836 810 842 846 814 852 C760 862 620 790 560 700 C540 670 528 640 522 610"/>
+    <g stroke-width="4">
+      <path d="M560 600 C600 660 670 720 760 774"/>
+      <path d="M790 810 C800 818 806 830 800 838"/>
+      <path d="M548 520 C556 540 566 556 580 568"/>
+    </g>
+    <!-- cheek lines -->
+    <g stroke-width="4">
+      <path d="M350 560 C370 600 380 640 372 680"/>
+      <path d="M754 560 C734 600 724 640 732 680"/>
+      <path d="M420 600 C430 640 446 664 470 680"/>
+    </g>
+    <!-- stern mouth and moustache -->
+    <path stroke-width="7" d="M470 790 C500 776 524 772 540 776"/>
+    <path stroke-width="7" d="M600 790 C620 780 640 780 660 794"/>
+    <g stroke-width="6">
+      <path d="M520 760 C470 760 420 780 380 830"/>
+      <path d="M600 760 C650 760 700 780 740 830"/>
+    </g>
+
+    <!-- long beard -->
+    <g stroke-width="6">
+      <path d="M414 860 C420 1000 470 1180 552 1400"/>
+      <path d="M690 860 C684 1000 634 1180 552 1400"/>
+    </g>
+    <g stroke-width="4" opacity="0.9">
+      <path d="M470 840 C480 980 510 1140 552 1330"/>
+      <path d="M634 840 C624 980 594 1140 552 1330"/>
+      <path d="M520 820 C524 960 534 1120 552 1260"/>
+      <path d="M584 820 C580 960 570 1120 552 1260"/>
+      <path d="M440 900 C450 1020 480 1140 520 1260"/>
+      <path d="M664 900 C654 1020 624 1140 584 1260"/>
+    </g>
+
+    <!-- prayer beads (a bonten pompom cord) -->
+    <g stroke-width="5">
+      <path d="M720 880 C800 960 860 1080 880 1220"/>
+    </g>
+    <g stroke-width="6">
+      <circle cx="884" cy="1270" r="40"/>
+      <circle cx="840" cy="1360" r="34"/>
+      <circle cx="930" cy="1350" r="34"/>
+    </g>
+    <g stroke-width="3">
+      <path d="M864 1250 L904 1290 M904 1250 L864 1290"/>
+    </g>
+
+    <!-- wind strokes and ink flecks -->
+    <g stroke-width="4" opacity="0.8">
+      <path d="M820 300 C900 280 980 300 1060 280"/>
+      <path d="M860 360 C930 344 1000 360 1080 346"/>
+    </g>
+    <g fill="#DAB63C" stroke="none" opacity="0.7">
+      <circle cx="960" cy="200" r="5"/><circle cx="1040" cy="700" r="4"/><circle cx="960" cy="1580" r="4"/>
+      <circle cx="80" cy="260" r="4"/><circle cx="680" cy="1560" r="3"/>
+    </g>
+  </g>
+</svg>

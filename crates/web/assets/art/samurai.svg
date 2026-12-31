@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 1545" width="1104" height="1545">
+  <!-- Original line art for Tomo: a samurai helmet and armour, crescent crest, face guard. -->
+  <g fill="none" stroke="#DAB63C" stroke-linecap="round" stroke-linejoin="round" transform="translate(70 0)">
+    <!-- crescent crest (maedate) -->
+    <path stroke-width="9" d="M300 120 C380 300 520 360 562 360 C604 360 744 300 824 120 C780 250 680 320 562 324 C444 320 344 250 300 120 Z"/>
+    <!-- crest holder -->
+    <path stroke-width="6" d="M532 360 L532 410 L592 410 L592 360"/>
+    <circle cx="562" cy="386" r="10" fill="#DAB63C" stroke="none"/>
+
+    <!-- helmet bowl with ridges -->
+    <path stroke-width="9" d="M372 520 C380 420 460 370 562 368 C664 370 744 420 752 520"/>
+    <g stroke-width="4">
+      <path d="M420 516 C424 450 470 400 520 384"/>
+      <path d="M470 516 C472 460 500 410 540 378"/>
+      <path d="M562 516 L562 368"/>
+      <path d="M654 516 C652 460 624 410 584 378"/>
+      <path d="M704 516 C700 450 654 400 604 384"/>
+    </g>
+    <!-- brim and side flaps (fukigaeshi) -->
+    <path stroke-width="9" d="M340 520 C440 500 684 500 784 520 L776 552 C684 536 440 536 348 552 Z"/>
+    <g stroke-width="8">
+      <path d="M348 552 C300 540 250 560 230 600 C270 610 310 600 352 590"/>
+      <path d="M776 552 C824 540 874 560 894 600 C854 610 814 600 772 590"/>
+    </g>
+
+    <!-- neck guard (shikoro), flaring in rows -->
+    <g stroke-width="8">
+      <path d="M352 590 C300 650 250 700 180 740"/>
+      <path d="M772 590 C824 650 874 700 944 740"/>
+      <path d="M180 740 C150 790 140 840 160 880 C300 860 420 850 450 846"/>
+      <path d="M944 740 C974 790 984 840 964 880 C824 860 704 850 674 846"/>
+    </g>
+    <g stroke-width="4">
+      <path d="M330 640 C290 680 246 712 200 734"/>
+      <path d="M794 640 C834 680 878 712 924 734"/>
+      <path d="M190 790 C270 780 360 770 430 770"/>
+      <path d="M934 790 C854 780 764 770 694 770"/>
+      <path d="M176 834 C270 822 370 814 444 812"/>
+      <path d="M948 834 C854 822 754 814 680 812"/>
+    </g>
+    <!-- lacing dots on the neck guard -->
+    <g fill="#DAB63C" stroke="none">
+      <circle cx="240" cy="786" r="6"/><circle cx="300" cy="780" r="6"/><circle cx="360" cy="774" r="6"/>
+      <circle cx="884" cy="786" r="6"/><circle cx="824" cy="780" r="6"/><circle cx="764" cy="774" r="6"/>
+      <circle cx="230" cy="830" r="6"/><circle cx="300" cy="824" r="6"/><circle cx="370" cy="818" r="6"/>
+      <circle cx="894" cy="830" r="6"/><circle cx="824" cy="824" r="6"/><circle cx="754" cy="818" r="6"/>
+    </g>
+
+    <!-- shadowed eyes under the brim -->
+    <g stroke-width="7">
+      <path d="M444 600 C470 584 510 584 532 604 C506 616 470 616 444 600 Z"/>
+      <path d="M680 600 C654 584 614 584 592 604 C618 616 654 616 680 600 Z"/>
+    </g>
+    <circle cx="492" cy="601" r="9" fill="#DAB63C" stroke="none"/>
+    <circle cx="632" cy="601" r="9" fill="#DAB63C" stroke="none"/>
+    <g stroke-width="7">
+      <path d="M430 580 C460 560 500 560 530 576"/>
+      <path d="M694 580 C664 560 624 560 594 576"/>
+    </g>
+
+    <!-- face guard (menpo) with nose, moustache and grimace -->
+    <path stroke-width="9" d="M420 640 C460 630 664 630 704 640 C716 720 700 800 660 846 C620 880 504 880 464 846 C424 800 408 720 420 640 Z"/>
+    <path stroke-width="6" d="M562 610 C556 650 540 676 528 690 C544 704 580 704 596 690 C584 676 568 650 562 610"/>
+    <g stroke-width="8">
+      <path d="M560 712 C520 708 480 720 450 748 C490 740 530 736 560 734"/>
+      <path d="M564 712 C604 708 644 720 674 748 C634 740 594 736 564 734"/>
+    </g>
+    <path stroke-width="6" d="M500 780 C540 770 584 770 624 780 C610 800 590 810 562 812 C534 810 514 800 500 780 Z"/>
+    <path stroke-width="3" d="M520 784 L522 800 M542 778 L542 806 M562 776 L562 808 M582 778 L582 806 M604 784 L602 800"/>
+    <!-- throat guard (yodare-kake) -->
+    <g stroke-width="7">
+      <path d="M464 846 L450 940 C520 960 604 960 674 940 L660 846"/>
+    </g>
+    <g stroke-width="4">
+      <path d="M458 880 C520 896 604 896 666 880"/>
+      <path d="M454 912 C520 928 604 928 670 912"/>
+    </g>
+
+    <!-- shoulder plates (sode) -->
+    <g stroke-width="8">
+      <path d="M150 960 C250 930 360 940 420 980 L400 1360 C300 1330 200 1330 110 1360 Z"/>
+      <path d="M974 960 C874 930 764 940 704 980 L724 1360 C824 1330 924 1330 1014 1360 Z"/>
+    </g>
+    <g stroke-width="4">
+      <path d="M144 1040 C240 1014 340 1020 414 1060"/>
+      <path d="M136 1120 C236 1094 336 1100 410 1140"/>
+      <path d="M128 1200 C230 1174 330 1180 406 1220"/>
+      <path d="M120 1280 C224 1254 324 1260 402 1300"/>
+      <path d="M980 1040 C884 1014 784 1020 710 1060"/>
+      <path d="M988 1120 C888 1094 788 1100 714 1140"/>
+      <path d="M996 1200 C894 1174 794 1180 718 1220"/>
+      <path d="M1004 1280 C900 1254 800 1260 722 1300"/>
+    </g>
+    <g fill="#DAB63C" stroke="none">
+      <circle cx="220" cy="1000" r="6"/><circle cx="300" cy="1000" r="6"/><circle cx="370" cy="1010" r="6"/>
+      <circle cx="904" cy="1000" r="6"/><circle cx="824" cy="1000" r="6"/><circle cx="754" cy="1010" r="6"/>
+      <circle cx="210" cy="1160" r="6"/><circle cx="290" cy="1160" r="6"/><circle cx="364" cy="1170" r="6"/>
+      <circle cx="914" cy="1160" r="6"/><circle cx="834" cy="1160" r="6"/><circle cx="760" cy="1170" r="6"/>
+    </g>
+
+    <!-- chest plate with a mon (crest) -->
+    <path stroke-width="8" d="M440 960 C500 980 624 980 684 960 L700 1545 M440 960 L424 1545"/>
+    <g stroke-width="4">
+      <path d="M436 1060 C500 1076 624 1076 688 1060"/>
+      <path d="M432 1400 C500 1416 624 1416 692 1400"/>
+      <path d="M430 1470 C500 1486 624 1486 694 1470"/>
+    </g>
+    <g stroke-width="6">
+      <circle cx="562" cy="1230" r="80"/>
+      <circle cx="562" cy="1230" r="64"/>
+    </g>
+    <!-- three-comma mon (mitsudomoe), simplified -->
+    <g stroke-width="5">
+      <path d="M562 1180 C600 1180 616 1214 596 1236 C580 1252 556 1240 562 1220"/>
+      <path d="M520 1258 C500 1226 520 1194 548 1200 C570 1206 568 1232 550 1236"/>
+      <path d="M604 1262 C588 1294 550 1294 540 1268 C534 1248 556 1236 570 1250"/>
+    </g>
+
+    <!-- ink flecks -->
+    <g fill="#DAB63C" stroke="none" opacity="0.7">
+      <circle cx="200" cy="300" r="5"/><circle cx="930" cy="420" r="4"/><circle cx="980" cy="1480" r="4"/>
+      <circle cx="120" cy="560" r="3"/>
+    </g>
+  </g>
+</svg>
