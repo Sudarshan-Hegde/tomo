@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="oni">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07060a" />
+    <title>Tomo 友 · Find your clan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style-a2c12a4ed0c65354.css" integrity="sha384-ctfzhKSK6eLsSjRMLbXisKysQBClF2yPoYATs7Zn6DYZwHq813SvATr7PyhLB5C3"/>
+    
+    <!-- Cloudflare Pages: send every unknown path to the app, so deep links like /chat/... work. -->
+        
+<script type="module">
+import init, * as bindings from '/tomo-web-878eb8e1cc7b1667.js';
+const wasm = await init({ module_or_path: '/tomo-web-878eb8e1cc7b1667_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  <link rel="modulepreload" href="/tomo-web-878eb8e1cc7b1667.js" crossorigin="anonymous" integrity="sha384-a3XsaDgF2waFMvO0nkkZLGDDPvoIWl7da67HOtRjB5+sA+pCzY0OmaYCGeWCcLef"><link rel="preload" href="/tomo-web-878eb8e1cc7b1667_bg.wasm" crossorigin="anonymous" integrity="sha384-YJql6mfQtdC3qNaMx3GY27qPVfXi2Gx/Triqw4bknmwlTNfoqn/jJFLapFpaLC8P" as="fetch" type="application/wasm"></head>
+  <body></body>
+</html>
