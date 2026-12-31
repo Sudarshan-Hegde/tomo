@@ -66,10 +66,11 @@ feature branch  ->  pull request  ->  CI passes  ->  merge to main  ->  live
 
 | | Where | Database | Discord app |
 |---|---|---|---|
-| Local | your machine | Neon `dev` branch (a copy of production's data, safe to break) | same app, `localhost` redirect |
+| Local | your machine | Docker Postgres from `compose.yaml` (empty, safe to break) | same app, `localhost` redirect |
 | Production | Render + Cloudflare Pages | Neon | same app, live redirect |
 
 > **Never run local code against the production database.** Migrations run on startup, so a newer local
 > build would apply a migration the live API does not know about, and the live API would then refuse to start.
-> Local `.env.local` points at the `dev` branch. To reset it to a fresh copy of production:
-> `neon branches reset dev --parent --project-id <project id>`.
+> Local `.env.local` points at the Docker database (`docker compose up -d db`). Start over with
+> `docker compose down -v`. To try a migration against real data first, make a Neon branch of
+> production and point a one-off run at that instead.
