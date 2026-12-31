@@ -1,4 +1,6 @@
 .neon
+# Written by the Neon CLI; holds real connection strings and secrets
+env.local
 node_modules/
 .env.local
 

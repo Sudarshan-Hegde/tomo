@@ -5,6 +5,11 @@ a ranked discovery deck, mutual matches, and real-time chat, with a dark Japanes
 
 > *Tomo* (友) means "friend" in Japanese.
 
+**Live demo: <https://tomo-dg0.pages.dev>** (sign in with Discord)
+
+> The demo runs on free hosting. If nobody has visited for a while the API is asleep, and the first
+> request takes 30-60 seconds to wake it up. Open chats reconnect on their own after that.
+
 <!-- Add screenshots here: docs/screenshots/discover.png, chat.png -->
 
 ## What it does
@@ -14,7 +19,8 @@ a ranked discovery deck, mutual matches, and real-time chat, with a dark Japanes
 - **Mutual matches.** Swipe right on someone who swiped right on you and a match is created.
 - **Steam game picker.** Search the whole Steam catalogue (or browse what is most played right now), with banners, and pick up to 12 games. Games are matched by Steam app id, and names always come from Steam.
 - **Friends by invite link.** Everyone has a link. Whoever joins through it becomes your friend and is boosted in your Discover deck.
-- **Players from your Discord servers (opt-in).** Tick one box when signing in and Tomo finds other players in the same small Discord communities. Servers over 2,000 members are ignored, only shared server names are ever shown, and you can disconnect and delete it any time.- **Real-time chat.** WebSocket messages stored in Postgres, with typing indicators, "Sent" / "Seen"
+- **Players from your Discord servers (opt-in).** Tick one box when signing in and Tomo finds other players in the same small Discord communities. Servers over 2,000 members are ignored, only shared server names are ever shown, and you can disconnect and delete it any time.
+- **Real-time chat.** WebSocket messages stored in Postgres, with typing indicators, "Sent" / "Seen"
   marks, unread badges, history paging and automatic reconnect.
 - **Safety built in.** Block (both directions, effective immediately), report with reasons, and a
   recorded 18+ confirmation.
@@ -91,7 +97,7 @@ Free hosting guide in [DEPLOY.md](DEPLOY.md).
 ## Roadmap
 
 - [x] Ranked discovery, matches, real-time chat, safety, Discord sign-in
-- [ ] Deploy and add a live demo link
+- [x] Deploy and add a live demo link
 - [ ] Installable PWA, then an Android app
 - [x] Steam game picker, friend invite links, opt-in Discord server matching
 - [ ] Availability / timezone matching and "looking for" tags
