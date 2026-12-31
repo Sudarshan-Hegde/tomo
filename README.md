@@ -63,18 +63,25 @@ A few decisions worth knowing about:
 
 ## Run it locally
 
-You need Rust (with the `wasm32-unknown-unknown` target), [Trunk](https://trunkrs.dev) 0.21, and a
-free [Neon](https://neon.tech) database.
+You need Rust (with the `wasm32-unknown-unknown` target), [Trunk](https://trunkrs.dev) 0.21, and
+Docker for the local database.
 
 ```bash
 rustup target add wasm32-unknown-unknown
 cargo install trunk --locked --version "^0.21"
 
-cp .env.example .env.local        # then put your Neon connection string in it
+docker compose up -d db           # local Postgres on 127.0.0.1:5432 (wipe it: docker compose down -v)
+# no Compose plugin? the same database with plain Docker:
+#   docker run -d --name tomo-db -e POSTGRES_USER=tomo -e POSTGRES_PASSWORD=tomo -e POSTGRES_DB=tomo \
+#     -p 127.0.0.1:5432:5432 -v tomo-db:/var/lib/postgresql/data postgres:17-alpine
+cp .env.example .env.local        # already points at that database
 cargo run -p tomo-api             # API on http://localhost:8080 (applies migrations)
 
 cd crates/web && trunk serve      # website on http://localhost:3001
 ```
+
+Local development never uses the live database. Migrations run when the API starts, so a local
+build pointed at production would change it before the live API knows about the change.
 
 For local development, `DEV_AUTH=true` in `.env.local` adds a username-only login so you don't need
 a Discord app. To use Discord sign-in, create an app at the
