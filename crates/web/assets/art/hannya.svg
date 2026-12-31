@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 788 1400" width="788" height="1400">
+  <!-- Original line art for Tomo: a hannya mask over a kimono collar. -->
+  <g fill="none" stroke="#DAB63C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- hair falling behind the mask -->
+    <g stroke-width="4" opacity="0.8">
+      <path d="M250 300 C170 420 160 600 190 760 C215 900 150 1040 120 1220"/>
+      <path d="M270 290 C205 430 205 610 230 770 C250 900 200 1050 185 1250"/>
+      <path d="M538 300 C618 420 628 600 598 760 C573 900 638 1040 668 1220"/>
+      <path d="M518 290 C583 430 583 610 558 770 C538 900 588 1050 603 1250"/>
+      <path d="M230 330 C150 470 120 640 140 800"/>
+      <path d="M558 330 C638 470 668 640 648 800"/>
+    </g>
+    <!-- horns -->
+    <g stroke-width="7">
+      <path d="M296 318 C262 250 228 186 170 118 C232 160 286 214 334 290"/>
+      <path d="M492 318 C526 250 560 186 618 118 C556 160 502 214 454 290"/>
+    </g>
+    <g stroke-width="3">
+      <path d="M287 290 L318 276"/><path d="M262 246 L292 236"/><path d="M234 200 L260 194"/>
+      <path d="M501 290 L470 276"/><path d="M526 246 L496 236"/><path d="M554 200 L528 194"/>
+    </g>
+    <!-- face outline -->
+    <path stroke-width="8" d="M300 300 C340 270 448 270 488 300 C540 340 566 420 560 500 C556 560 572 610 560 660 C540 730 470 790 394 796 C318 790 248 730 228 660 C216 610 232 560 228 500 C222 420 248 340 300 300 Z"/>
+    <!-- forehead creases and hair parting -->
+    <g stroke-width="4">
+      <path d="M344 300 C370 290 418 290 444 300"/>
+      <path d="M330 330 C364 318 424 318 458 330"/>
+      <path d="M394 272 L394 300"/>
+    </g>
+    <!-- furious brows -->
+    <g stroke-width="10">
+      <path d="M262 420 C292 384 336 380 372 410"/>
+      <path d="M526 420 C496 384 452 380 416 410"/>
+    </g>
+    <g stroke-width="4">
+      <path d="M372 410 C380 370 408 370 416 410"/>
+      <path d="M384 360 C390 380 398 380 404 360"/>
+    </g>
+    <!-- eyes -->
+    <g stroke-width="6">
+      <path d="M272 456 C304 430 344 432 368 462 C336 482 300 482 272 456 Z"/>
+      <path d="M516 456 C484 430 444 432 420 462 C452 482 488 482 516 456 Z"/>
+    </g>
+    <circle cx="322" cy="458" r="12" fill="#DAB63C" stroke="none"/>
+    <circle cx="466" cy="458" r="12" fill="#DAB63C" stroke="none"/>
+    <!-- nose -->
+    <g stroke-width="5">
+      <path d="M394 470 C388 510 372 538 360 552 C376 564 412 564 428 552 C416 538 400 510 394 470"/>
+      <path d="M366 548 C374 540 384 540 390 548"/><path d="M398 548 C404 540 414 540 422 548"/>
+    </g>
+    <!-- cheek folds -->
+    <g stroke-width="4">
+      <path d="M262 520 C280 560 286 600 270 640"/>
+      <path d="M526 520 C508 560 502 600 518 640"/>
+      <path d="M300 500 C316 530 330 548 338 560"/>
+      <path d="M488 500 C472 530 458 548 450 560"/>
+    </g>
+    <!-- open mouth -->
+    <path stroke-width="8" d="M262 610 C320 584 468 584 526 610 C510 690 456 740 394 742 C332 740 278 690 262 610 Z"/>
+    <!-- fangs and teeth -->
+    <g stroke-width="5">
+      <path d="M292 606 L310 672 L326 600"/>
+      <path d="M496 606 L478 672 L462 600"/>
+      <path d="M326 600 L340 628 L354 596 L368 624 L382 594 L394 622 L406 594 L420 624 L434 596 L448 628 L462 600"/>
+      <path d="M318 700 L334 676 L350 704 L366 680 L382 708 L394 684 L406 708 L422 680 L438 704 L454 676 L470 700"/>
+    </g>
+    <path stroke-width="3" d="M340 650 C370 664 418 664 448 650"/>
+    <!-- chin -->
+    <path stroke-width="4" d="M356 770 C380 780 408 780 432 770"/>
+    <!-- neck, shoulders and crossed kimono collar (left over right) -->
+    <g stroke-width="5">
+      <path d="M350 790 C352 820 350 846 344 870"/>
+      <path d="M438 790 C436 820 438 846 444 870"/>
+    </g>
+    <g stroke-width="7">
+      <path d="M330 872 C250 890 150 940 60 1040 C30 1080 10 1140 0 1200"/>
+      <path d="M458 872 C538 890 638 940 728 1040 C758 1080 778 1140 788 1200"/>
+      <path d="M330 872 C360 1000 430 1120 560 1260"/>
+      <path d="M458 872 C440 960 412 1040 372 1110"/>
+    </g>
+    <g stroke-width="4">
+      <path d="M296 880 C330 1010 404 1140 528 1280"/>
+      <path d="M492 880 C474 970 448 1050 410 1124"/>
+    </g>
+    <!-- obi band with a hemp-leaf pattern -->
+    <g stroke-width="6">
+      <path d="M150 1250 C300 1226 488 1226 638 1250"/>
+      <path d="M150 1350 C300 1326 488 1326 638 1350"/>
+    </g>
+    <g stroke-width="2.5" opacity="0.85">
+      <path d="M210 1300 L250 1270 L290 1300 L330 1270 L370 1300 L410 1270 L450 1300 L490 1270 L530 1300 L570 1270"/>
+      <path d="M210 1300 L250 1330 L290 1300 L330 1330 L370 1300 L410 1330 L450 1300 L490 1330 L530 1300 L570 1330"/>
+      <path d="M250 1270 L250 1330"/><path d="M330 1270 L330 1330"/><path d="M410 1270 L410 1330"/><path d="M490 1270 L490 1330"/>
+    </g>
+    <!-- sleeve folds -->
+    <g stroke-width="4" opacity="0.85">
+      <path d="M90 1080 C120 1160 130 1260 110 1400"/>
+      <path d="M698 1080 C668 1160 658 1260 678 1400"/>
+    </g>
+    <!-- ink flecks -->
+    <g fill="#DAB63C" stroke="none" opacity="0.7">
+      <circle cx="120" cy="300" r="4"/><circle cx="672" cy="380" r="3"/><circle cx="96" cy="980" r="3"/>
+      <circle cx="700" cy="1060" r="4"/><circle cx="640" cy="200" r="2.5"/>
+    </g>
+  </g>
+</svg>

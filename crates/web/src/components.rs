@@ -34,16 +34,16 @@ pub fn apply_theme(theme: &str) {
     }
 }
 
-/// Gold ink warriors behind the whole app. The PNGs are the source drawings turned
-/// into gold-on-transparent. Bump `?v=` when you replace one so browsers refetch it.
+/// Gold line drawings behind the whole app (original SVG art made for Tomo).
+/// Bump `?v=` when you replace one so browsers refetch it.
 #[component]
 pub fn BackgroundArt() -> impl IntoView {
     view! {
         <div class="bg-art" aria-hidden="true">
-            <img class="art oni" src="/assets/art/oni.png?v=2" alt="" />
-            <img class="art tengu" src="/assets/art/tengu.png?v=2" alt="" />
-            <img class="art samurai" src="/assets/art/samurai.png?v=2" alt="" />
-            <img class="art hannya" src="/assets/art/hannya.png?v=2" alt="" />
+            <img class="art oni" src="/assets/art/oni.svg?v=3" alt="" />
+            <img class="art tengu" src="/assets/art/tengu.svg?v=3" alt="" />
+            <img class="art samurai" src="/assets/art/samurai.svg?v=3" alt="" />
+            <img class="art hannya" src="/assets/art/hannya.svg?v=3" alt="" />
         </div>
     }
 }
