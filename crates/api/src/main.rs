@@ -26,6 +26,13 @@ macro_rules! profile_cols_p {
                JOIN games g ON g.app_id = u.id ORDER BY u.ord) AS game_banners"
     };
 }
+// Leaves out players who have been banned. Every query that lists other players aliases their
+// profile as `p`.
+macro_rules! not_banned {
+    () => {
+        " AND NOT EXISTS (SELECT 1 FROM users bu WHERE bu.id = p.user_id AND bu.banned_at IS NOT NULL) "
+    };
+}
 
 mod auth;
 mod chat;
@@ -35,6 +42,7 @@ mod error;
 mod friends;
 mod games;
 mod hub;
+mod moderation;
 mod oauth;
 mod ranking;
 mod routes;
@@ -112,6 +120,10 @@ fn build_router(state: AppState) -> Router {
         .route("/blocks", get(safety::list_blocks).post(safety::block))
         .route("/blocks/{user_id}", delete(safety::unblock))
         .route("/reports", post(safety::report))
+        .route("/mod/reports", get(moderation::list))
+        .route("/mod/reports/{id}", get(moderation::detail))
+        .route("/mod/reports/{id}/resolve", post(moderation::resolve))
+        .route("/mod/users/{user_id}/unban", post(moderation::unban))
         .layer(cors)
         .layer(TraceLayer::new_for_http())
         .with_state(state)

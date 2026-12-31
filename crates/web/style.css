@@ -572,3 +572,17 @@ img[hidden] { display: none !important; }
 .gthumb.g-fallback { width: 1.6rem; height: 1.6rem; font-size: 0.6rem; border-radius: 3px; flex: none; }
 .picked-game .g-fallback { width: 2.2rem; height: 1.1rem; font-size: 0.6rem; flex: none; }
 .shelf-title { margin-top: 1.2rem; }
+
+/* ───────── Moderation dashboard ───────── */
+.mod-tabs { margin-bottom: 1rem; }
+.mod-list { grid-template-columns: 1fr; max-width: 56rem; }
+.mod-row { width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.mod-row .grow { min-width: 0; }
+.chip.danger-chip { margin-left: 0.5rem; background: #6e0f17; border-color: #b3202c; color: #fff; }
+.mod-detail { margin-top: 1rem; }
+.mod-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.8rem; }
+.mod-person { background: var(--card2); border: 1px solid var(--border); border-radius: 3px; padding: 0.8rem 1rem; display: grid; gap: 0.5rem; }
+.mod-text { white-space: pre-wrap; word-break: break-word; }
+.mod-chat { display: flex; flex-direction: column; gap: 0.6rem; max-height: 28rem; overflow-y: auto; padding: 0.8rem; background: var(--card2); border: 1px solid var(--border); border-radius: 3px; }
+.mod-others { display: grid; gap: 0.5rem; padding-left: 1.2rem; }
+.mod-actions { display: grid; gap: 0.7rem; border-top: 1px solid var(--border); padding-top: 1rem; }

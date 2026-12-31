@@ -83,7 +83,7 @@ pub async fn preview(
     let row = sqlx::query_as::<_, (String, Option<String>, Option<String>)>(
         "SELECT COALESCE(p.display_name, u.discord_global_name, u.username), p.avatar, p.avatar_url
          FROM users u LEFT JOIN profiles p ON p.user_id = u.id
-         WHERE u.invite_code = $1",
+         WHERE u.invite_code = $1 AND u.banned_at IS NULL",
     )
     .bind(&code)
     .fetch_optional(&state.db)
@@ -108,7 +108,7 @@ pub async fn accept(
     let (inviter, friend_name) = sqlx::query_as::<_, (Uuid, String)>(
         "SELECT u.id, COALESCE(p.display_name, u.discord_global_name, u.username)
          FROM users u LEFT JOIN profiles p ON p.user_id = u.id
-         WHERE u.invite_code = $1",
+         WHERE u.invite_code = $1 AND u.banned_at IS NULL",
     )
     .bind(&req.code)
     .fetch_optional(&state.db)
@@ -169,8 +169,9 @@ pub async fn list(
          WHERE (f.user_a = $1 OR f.user_b = $1)
            AND NOT EXISTS (SELECT 1 FROM blocks b
                            WHERE (b.blocker_id = $1 AND b.blocked_id = p.user_id)
-                              OR (b.blocker_id = p.user_id AND b.blocked_id = $1))
-         ORDER BY f.created_at DESC"
+                              OR (b.blocker_id = p.user_id AND b.blocked_id = $1))",
+        not_banned!(),
+        " ORDER BY f.created_at DESC"
     ))
     .bind(uid)
     .fetch_all(&state.db)

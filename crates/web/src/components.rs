@@ -2,7 +2,9 @@ use leptos::prelude::*;
 use leptos_router::components::A;
 use leptos_router::hooks::use_navigate;
 use std::time::Duration;
-use tomo_shared::{BlockRequest, Game, Health, Profile, ReportRequest, MAX_GAMES, REPORT_REASONS};
+use tomo_shared::{
+    BlockRequest, Game, Health, Me, Profile, ReportRequest, MAX_GAMES, REPORT_REASONS,
+};
 
 use crate::api::{self, Session};
 use crate::chat::ChatClient;
@@ -112,6 +114,18 @@ pub fn Navbar() -> impl IntoView {
     let session = expect_context::<RwSignal<Option<Session>>>();
     let chat = expect_context::<ChatClient>();
     let navigate = use_navigate();
+    // Only moderators get the "Mod" link. Re-checked whenever someone signs in or out.
+    let is_moderator = LocalResource::new(move || {
+        let token = session.get().map(|s| s.token);
+        async move {
+            match token {
+                Some(t) => api::get::<Me>("/me", Some(&t))
+                    .await
+                    .is_ok_and(|me| me.is_moderator),
+                None => false,
+            }
+        }
+    });
 
     let sign_out = move |_| {
         if let Some(s) = session.get_untracked() {
@@ -139,6 +153,9 @@ pub fn Navbar() -> impl IntoView {
                 </A>
                 <A href="/friends">"Friends"</A>
                 <A href="/profile">"Profile"</A>
+                {move || {
+                    (is_moderator.get() == Some(true)).then(|| view! { <A href="/mod">"Mod"</A> })
+                }}
             </nav>
             <div class="nav-right">
                 <ThemeSwitcher />
@@ -395,6 +412,9 @@ pub fn ReportDialog(target: Profile, on_close: Callback<bool>) -> impl IntoView 
                             />
                             <span>"Also block this player"</span>
                         </label>
+                        <p class="muted">
+                            "Tomo moderators will read your chat with this player to check the report."
+                        </p>
                         {move || error.get().map(|e| view! { <p class="error">{e}</p> })}
                         <div class="row end">
                             <button class="btn ghost" on:click=move |_| on_close.run(false)>"Cancel"</button>

@@ -219,6 +219,9 @@ pub struct Me {
     pub adult_confirmed: bool,
     /// Present when the account was created through Discord.
     pub discord: Option<DiscordInfo>,
+    /// Can open the moderation dashboard. Defaults to false so an older server still parses.
+    #[serde(default)]
+    pub is_moderator: bool,
 }
 
 /// What we know from Discord about a signed-in person.
@@ -412,6 +415,78 @@ pub struct ReportRequest {
     pub also_block: bool,
 }
 
+// ───────── Moderation ─────────
+
+/// The states a report can be in. Open reports are waiting for a moderator.
+pub const REPORT_STATUSES: [&str; 3] = ["open", "dismissed", "actioned"];
+/// Longest note a moderator can leave when closing a report or banning someone.
+pub const MAX_MOD_NOTE: usize = 500;
+
+/// Readable label for a report reason key ("spam" -> "Spam or scam").
+pub fn report_reason_label(key: &str) -> &str {
+    REPORT_REASONS
+        .iter()
+        .find(|(k, _)| *k == key)
+        .map(|(_, label)| *label)
+        .unwrap_or(key)
+}
+
+/// A player as a moderator sees them: account name plus profile basics, if they made one.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct ModUser {
+    pub user_id: Uuid,
+    pub username: String,
+    pub display_name: Option<String>,
+    pub avatar: Option<String>,
+    pub avatar_url: Option<String>,
+    pub hue: u16,
+    pub banned: bool,
+    pub ban_reason: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct ModReport {
+    pub id: Uuid,
+    pub reporter: ModUser,
+    pub reported: ModUser,
+    pub reason: String,
+    pub details: String,
+    pub status: String,
+    /// Unix milliseconds.
+    pub created_at_ms: i64,
+    pub resolved_at_ms: Option<i64>,
+    pub resolution_note: String,
+    /// Open reports against the same player, this one included.
+    pub open_against: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ModReportDetail {
+    pub report: ModReport,
+    /// The reporter's chat with the reported player, oldest first. Empty if they never matched.
+    pub conversation: Vec<ChatMessage>,
+    /// Every other report against the same player, newest first.
+    pub other_reports: Vec<ModReport>,
+}
+
+/// What a moderator does with a report.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum ModAction {
+    /// Nothing wrong: close the report.
+    Dismiss,
+    /// Dealt with outside Tomo (for example a warning): close it as actioned.
+    Resolve,
+    /// Ban the reported player and close every open report against them.
+    Ban,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ResolveReportRequest {
+    pub action: ModAction,
+    pub note: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ErrorBody {
     pub error: String,
@@ -420,6 +495,28 @@ pub struct ErrorBody {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn report_reasons_have_labels() {
+        assert_eq!(report_reason_label("spam"), "Spam or scam");
+        assert_eq!(report_reason_label("made-up"), "made-up");
+    }
+
+    #[test]
+    fn mod_actions_use_snake_case_on_the_wire() {
+        let json = serde_json::to_string(&ModAction::Ban).unwrap();
+        assert_eq!(json, "\"ban\"");
+        let back: ModAction = serde_json::from_str("\"dismiss\"").unwrap();
+        assert_eq!(back, ModAction::Dismiss);
+    }
+
+    #[test]
+    fn me_without_is_moderator_still_parses() {
+        let json = r#"{"user":{"id":"00000000-0000-0000-0000-000000000000","username":"a"},
+                       "profile":null,"adult_confirmed":true,"discord":null}"#;
+        let me: Me = serde_json::from_str(json).unwrap();
+        assert!(!me.is_moderator);
+    }
 
     fn valid() -> ProfileInput {
         ProfileInput {

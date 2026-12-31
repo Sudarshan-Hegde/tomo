@@ -67,6 +67,24 @@ https://tomo-api.onrender.com/auth/discord/callback
 Open your Cloudflare address → **Sign in → Continue with Discord**. You should land on the
 profile page.
 
+## Moderators
+Reports from players land in the moderation dashboard at `/mod` on your site. Only accounts
+marked as moderators can open it, and there is deliberately no button for that: you set the flag
+in the database. In the Neon console, open **SQL Editor** on the production branch and run:
+
+```sql
+-- Find the account (the username is the one shown in Tomo's top menu):
+SELECT id, username, discord_id FROM users WHERE username = 'your-name';
+-- Make it a moderator:
+UPDATE users SET is_moderator = true WHERE id = '<that id>';
+```
+
+Sign out and back in, and a **Mod** link appears in the menu. To remove a moderator, run the same
+update with `false`. Moderators can dismiss a report, mark it dealt with, or ban the player. A ban
+ends all of that player's sessions, stops them signing in, hides them from everyone, and closes
+every open report against them. It can be lifted from the same page. Moderators cannot ban each
+other; take away the flag first.
+
 ## Updating later
 Work on a branch and open a pull request (see [docs/WORKFLOW.md](docs/WORKFLOW.md)). When CI is green and you merge to `main`:
 - Render rebuilds and redeploys the API, but only after the checks pass.
